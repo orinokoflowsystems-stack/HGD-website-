@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Glass Partition Designer | Handy Glass &amp; Door</title>
-<meta name="description" content="Design an office or interior glass partition on a photo of your space and get an estimated price. Handy Glass &amp; Door, Central Florida.">
+<meta name="description" content="Design an office or interior glass partition on a photo of your space and request a free on-site estimate. Handy Glass &amp; Door, Central Florida.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://hgdslidingdoor-repair.com/office-glass-partitions">
 <meta name="theme-color" content="#0A1F37">
@@ -381,12 +381,13 @@ es:{
     refused:"No se pudo analizar esta foto. Prueba con otra toma del espacio.",session_expired:"Tu sesión expiró. Vuelve a iniciar sesión en Claude.",other:"El análisis falló. Inténtalo de nuevo o usa «Sugerir diseño»."},
   elevation:"ELEVACIÓN FRONTAL",scaleNote:"ESC. AJUSTADA · VISTA INTERIOR",system:"Sistema",glass:"Vidrio (templado 10 mm)",finish:"Acabado de perfilería / herrajes",door:"Puerta",
   widthFt:"Ancho (pies)",heightFt:"Alto (pies)",bandToggle:"Banda de privacidad esmerilada (3′6″ a 5′6″ del piso)",
-  installedEst:"Estimado instalado",priceNote:"Rango orientativo con material, herrajes e instalación. El precio final se confirma tras medición en sitio.",
+  installedEst:"Precio",priceNote:"No damos precios en línea. Un técnico mide tu espacio y te da el precio exacto antes de empezar. Garantía en el vidrio y los herrajes que instalamos.",freeEst:"Estimado gratis en sitio",
+  dPriceOnsite:"Precio: se da después de la medición gratis en sitio, antes de empezar cualquier trabajo.",termsNoPrice:["El precio exacto se da después de una medición gratis en sitio, antes de empezar cualquier trabajo.","Vidrio templado de seguridad. Tiempo de fabricación típico: 2 a 4 semanas.","Garantía en el vidrio y los herrajes que instalamos."],
   requestQuote:"Solicitar cotización",reset:"Restablecer",custom:"Diseño personalizado",adjusted:" (ajustado)",
   sSystem:"Sistema",sGlass:"Vidrio",sFinish:"Acabado",sDoor:"Puerta",sBand:"Banda de privacidad",sSize:"Medidas",sArea:"Área",sPanels:"Paneles",sEst:"Estimado",yes:"Sí",no:"No",mm10:" · 10 mm",
   projectData:"Datos del proyecto",fName:"Nombre o empresa",fPhone:"Teléfono",fEmail:"Correo",fCity:"Ciudad",cityPh:"Orlando, Kissimmee, Winter Park…",fSpace:"Tipo de espacio",fNotes:"Notas",
   notesPh:"Piso, acceso, fecha deseada, fotos que puedas enviar…",needContact:"Agrega tu nombre y un teléfono para que podamos contactarte.",
-  estimate:"Estimado",docEmpty:"Completa los datos y pulsa «Crear estimado». Aquí verás el documento con el plano del diseño, el desglose y el total.",
+  estimate:"Estimado",docEmpty:"Completa los datos y pulsa «Crear estimado». Aquí verás el documento con el plano del diseño y el detalle, para pedir tu estimado gratis en sitio.",
   dlPdf:"Descargar PDF",dlHtml:"Descargar HTML",copyText:"Copiar como texto",sendTo:"Envíalo por texto, WhatsApp o correo a Handy Glass & Door:",
   dlUnavailable:"La descarga no está disponible en esta vista.",saved:"{f} listo.",declined:"Descarga cancelada.",pending:"Ya hay una descarga pendiente; confírmala primero.",saveFail:"No se pudo guardar el archivo. Intenta de nuevo.",
   pdfNoLib:"El generador de PDF no cargó. Revisa tu conexión y recarga la página.",pdfMaking:"Generando PDF…",pdfFail:"No se pudo generar el PDF.",
@@ -442,12 +443,13 @@ en:{
     refused:"This photo couldn't be analyzed. Try another shot of the space.",session_expired:"Your session expired. Sign in to Claude again.",other:"The analysis failed. Try again or use “Suggest design”."},
   elevation:"FRONT ELEVATION",scaleNote:"SCALED TO FIT · INTERIOR VIEW",system:"System",glass:"Glass (10 mm tempered)",finish:"Frame / hardware finish",door:"Door",
   widthFt:"Width (ft)",heightFt:"Height (ft)",bandToggle:"Frosted privacy band (3′6″ to 5′6″ above the floor)",
-  installedEst:"Installed estimate",priceNote:"Ballpark range including materials, hardware and installation. Final price is confirmed after an on-site measurement.",
+  installedEst:"Price",priceNote:"We don't quote prices online. A technician measures your space and gives you the exact price before any work. Warranty on the glass and hardware we install.",freeEst:"Free on-site estimate",
+  dPriceOnsite:"Price: given after the free on-site measurement, before any work begins.",termsNoPrice:["The exact price is given after a free on-site measurement, before any work begins.","Tempered safety glass. Typical fabrication time: 2 to 4 weeks.","Warranty on the glass and hardware we install."],
   requestQuote:"Request a quote",reset:"Reset",custom:"Custom design",adjusted:" (adjusted)",
   sSystem:"System",sGlass:"Glass",sFinish:"Finish",sDoor:"Door",sBand:"Privacy band",sSize:"Size",sArea:"Area",sPanels:"Panels",sEst:"Estimate",yes:"Yes",no:"No",mm10:" · 10 mm",
   projectData:"Project details",fName:"Name or company",fPhone:"Phone",fEmail:"Email",fCity:"City",cityPh:"Orlando, Kissimmee, Winter Park…",fSpace:"Type of space",fNotes:"Notes",
   notesPh:"Floor, access, preferred date, photos you can send…",needContact:"Add your name and a phone number so we can reach you.",
-  estimate:"Estimate",docEmpty:"Fill in the details and tap “Create estimate”. The document will show here with the drawing, line items and total.",
+  estimate:"Estimate",docEmpty:"Fill in the details and tap “Create estimate”. The document will show here with the drawing and details, so you can request your free on-site estimate.",
   dlPdf:"Download PDF",dlHtml:"Download HTML",copyText:"Copy as text",sendTo:"Send it by text, WhatsApp or email to Handy Glass & Door:",
   dlUnavailable:"Downloads aren't available in this view.",saved:"{f} ready.",declined:"Download canceled.",pending:"A download is already waiting; confirm it first.",saveFail:"The file couldn't be saved. Try again.",
   pdfNoLib:"The PDF generator didn't load. Check your connection and reload the page.",pdfMaking:"Building PDF…",pdfFail:"The PDF couldn't be created.",
@@ -509,6 +511,7 @@ const DOOR={
 };
 // Pricing (Central Florida market check, Oct 2026)
 const BAND_LF=18, MIN_PROJECT=2500;
+const SHOW_PRICES=false; // HGD does not show prices online: the exact price is given after the free on-site measurement
 const DOORPOS={left:{label:{es:"Izquierda",en:"Left"}},center:{label:{es:"Centro",en:"Center"}},right:{label:{es:"Derecha",en:"Right"}}};
 const PRESETS=[
   {id:"exec",space:{es:"Oficina ejecutiva",en:"Executive office"},name:{es:"Privado transparente",en:"Transparent private office"},
@@ -649,7 +652,7 @@ function renderGallery(){
     return `<article class="card"><div class="thumb">${render(c,{small:true})}</div><div class="body">
     <span class="space">${L(p.space)}</span><h3>${L(p.name)}</h3><p>${L(p.desc)}</p>
     <div class="chips"><span class="chip">${L(SYSTEMS[c.system].label)}</span><span class="chip">${L(GLASS[c.glass].label)}</span><span class="chip">${L(DOOR[c.door].label)}</span></div>
-    <div class="foot"><span class="from">${ftin(c.w)} × ${ftin(c.h)} · ${t("from")} ${fmt(e.low)}</span><button class="btn" data-preset="${p.id}">${t("customize")}</button></div></div></article>`;
+    <div class="foot"><span class="from">${ftin(c.w)} × ${ftin(c.h)} · ${SHOW_PRICES?`${t("from")} ${fmt(e.low)}`:t("freeEst")}</span><button class="btn" data-preset="${p.id}">${t("customize")}</button></div></div></article>`;
   }).join("");
 }
 grid.addEventListener("click",e=>{const b=e.target.closest("[data-preset]");if(!b)return;const p=PRESETS.find(x=>x.id===b.dataset.preset);cfg={doorPos:"center",...p.cfg};cfgSrc={type:"preset",id:p.id,adj:false};autoW=false;syncInputs();update();renderRec();showTab("cfg")});
@@ -678,7 +681,7 @@ function update(){
   document.getElementById("spec").innerHTML=specRows(cfg).map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("");
   const cs=allCfgs(), e=projectCost(cs);
   if(cs.length>1)document.getElementById("spec").insertAdjacentHTML("afterbegin",`<tr><td>${t("sSegs")}</td><td>${cs.length} · ${t("seg")} ${LETTERS[act]} ${t("selected2")}</td></tr>`);
-  document.getElementById("price").textContent=`${fmt(e.low)} – ${fmt(e.high)}`;
+  document.getElementById("price").textContent=SHOW_PRICES?`${fmt(e.low)} – ${fmt(e.high)}`:t("freeEst");
   document.getElementById("specName").textContent=srcName(cfgSrc);
   try{localStorage.setItem("hgd-gp2",JSON.stringify({cfg,src:cfgSrc}))}catch(err){}
   drawOverlay();renderRec();scheduleSave();
@@ -921,7 +924,7 @@ function renderRec(){
   document.getElementById("recSpace").textContent=t(r.type==="ai"?"srcAi":"srcRule");
   document.getElementById("recName").textContent=srcName(cfgSrc);
   document.getElementById("recWhy").innerHTML=r.why.map(w=>`<li>${esc(whyText(w,r))}</li>`).join("");
-  document.getElementById("recSpec").innerHTML=specRows(cfg).map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("")+`<tr><td>${t("sEst")}</td><td>${fmt(e.low)} – ${fmt(e.high)}</td></tr>`;
+  document.getElementById("recSpec").innerHTML=specRows(cfg).map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("")+`<tr><td>${t("sEst")}</td><td>${SHOW_PRICES?`${fmt(e.low)} – ${fmt(e.high)}`:t("freeEst")}</td></tr>`;
   document.getElementById("recNote").textContent=r.note!=null?r.note:t("ruleNote");
   box.hidden=false;
 }
@@ -1009,9 +1012,9 @@ function lineItems(cs){
   cs.forEach((c,i)=>{
     const area=c.w*c.h, s=SYSTEMS[c.system], g=GLASS[c.glass], f=FINISH[c.finish], d=DOOR[c.door];
     const pre=cs.length>1?`${t("seg")} ${LETTERS[i]} (${ftin(c.w)} × ${ftin(c.h)}) · `:"";
-    const sys=area*s.rate; out.push({d:pre+t("liSystem",{x:low(s.label)}),q:`${area.toFixed(0)} ft² × $${s.rate}`,a:sys});
-    if(g.add)out.push({d:pre+t("liGlass",{x:low(g.label)}),q:`${area.toFixed(0)} ft² × $${g.add}`,a:area*g.add});
-    if(f.mult>1)out.push({d:pre+t("liFinish",{x:low(f.label)}),q:`+${Math.round((f.mult-1)*100)}%`,a:(sys+area*g.add)*(f.mult-1)});
+    const sys=area*s.rate; out.push({d:pre+t("liSystem",{x:low(s.label)}),q:`${area.toFixed(0)} ft²`+(SHOW_PRICES?` × $${s.rate}`:""),a:sys});
+    if(g.add)out.push({d:pre+t("liGlass",{x:low(g.label)}),q:`${area.toFixed(0)} ft²`+(SHOW_PRICES?` × $${g.add}`:""),a:area*g.add});
+    if(f.mult>1)out.push({d:pre+t("liFinish",{x:low(f.label)}),q:SHOW_PRICES?`+${Math.round((f.mult-1)*100)}%`:"",a:(sys+area*g.add)*(f.mult-1)});
     if(d.cost)out.push({d:pre+t("liDoor",{x:low(d.label)})+` · ${L(DOORPOS[c.doorPos||"center"].label).toLowerCase()}`,q:"1",a:d.cost});
     if(c.band&&c.glass!=="frosted")out.push({d:pre+t("liBand"),q:t("liBandQ",{n:c.w}),a:c.w*BAND_LF});
   });
@@ -1090,7 +1093,7 @@ function docMarkup(d,drawing){
   const cs=d.cfgs||[d.cfg];
   return `<div class="estdoc" lang="${t("docLang")}">
   <div class="hd"><div class="biz"><b>${esc(BIZ.name)}</b><span>${t("dSub")} · ${BIZ.area}</span><span>${BIZ.phone} · ${BIZ.web} · ${BIZ.email}</span></div>
-  <div class="meta"><div class="t">${t("dTitle")}</div><div>${t("dNo")} ${d.num}</div><div>${t("dDate")}: ${d.date}</div><div>${t("dValid")}: ${d.valid}</div></div></div>
+  <div class="meta"><div class="t">${t("dTitle")}</div><div>${t("dNo")} ${d.num}</div><div>${t("dDate")}: ${d.date}</div>${SHOW_PRICES?`<div>${t("dValid")}: ${d.valid}</div>`:""}</div></div>
   <div class="lbl">${t("dFor")}</div>
   <div class="cli"><div><b>${esc(d.client.name)}</b></div><div>${esc(d.client.phone)}</div>${d.client.email?`<div>${esc(d.client.email)}</div>`:""}<div>${esc(d.client.city||"—")}</div><div>${esc(d.space)}</div></div>
   <div class="lbl">${t("dDesign")}</div>
@@ -1099,13 +1102,13 @@ function docMarkup(d,drawing){
   ${specsHTML(cs)}
   ${d.photo?`<div class="lbl">${t("dVis")}</div><img class="dwg" src="${d.photo.src}" alt="${esc(t("dVisAlt"))}"><div class="specs">${t("dVisNote")}</div>`:""}
   <div class="lbl">${t("dBreak")}</div>
-  <table><thead><tr><th>${t("dDesc")}</th><th>${t("dQty")}</th><th class="n">${t("dAmt")}</th></tr></thead><tbody>
-  ${d.lines.map(l=>`<tr><td>${esc(l.d)}</td><td>${esc(l.q)}</td><td class="n">${money2(l.a)}</td></tr>`).join("")}
-  <tr class="tot"><td colspan="2">${t("dTotal")}</td><td class="n">${money2(d.total)}</td></tr></tbody></table>
-  <div class="rng">${t("dRange")}: ${fmt(d.total*.88)} – ${fmt(d.total*1.12)}</div>
+  <table><thead><tr><th>${t("dDesc")}</th><th>${t("dQty")}</th>${SHOW_PRICES?`<th class="n">${t("dAmt")}</th>`:""}</tr></thead><tbody>
+  ${d.lines.filter(l=>SHOW_PRICES||l.d!==t("liMin")).map(l=>`<tr><td>${esc(l.d)}</td><td>${esc(l.q)}</td>${SHOW_PRICES?`<td class="n">${money2(l.a)}</td>`:""}</tr>`).join("")}
+  ${SHOW_PRICES?`<tr class="tot"><td colspan="2">${t("dTotal")}</td><td class="n">${money2(d.total)}</td></tr>`:""}</tbody></table>
+  <div class="rng">${SHOW_PRICES?`${t("dRange")}: ${fmt(d.total*.88)} – ${fmt(d.total*1.12)}`:t("dPriceOnsite")}</div>
   ${d.notes?`<div class="lbl">${t("dNotes")}</div><div>${esc(d.notes)}</div>`:""}
-  <div class="lbl">${t("dTerms")}</div><ul>${t("terms").map(x=>`<li>${x}</li>`).join("")}</ul>
-  <div class="ft"><span>${esc(BIZ.name)} · ${BIZ.phone}</span><span>${t("dSign")}: ______________________</span></div>
+  <div class="lbl">${t("dTerms")}</div><ul>${t(SHOW_PRICES?"terms":"termsNoPrice").map(x=>`<li>${x}</li>`).join("")}</ul>
+  <div class="ft"><span>${esc(BIZ.name)} · ${BIZ.phone}</span>${SHOW_PRICES?`<span>${t("dSign")}: ______________________</span>`:""}</div>
   </div>`;
 }
 function docHTML(d){
@@ -1114,10 +1117,10 @@ function docHTML(d){
 <style>body{margin:0;background:#e9eeed;padding:24px 12px}@media print{body{background:#fff;padding:0}}${DOC_CSS}</style></head><body>${docMarkup(d,drawingsHTML(d.cfgs||[d.cfg]))}</body></html>`;
 }
 function docText(d){
-  return [`${t("dTitle")} ${d.num} · ${BIZ.name}`,`${t("dDate")}: ${d.date} · ${t("dValid")}: ${d.valid}`,"",
+  return [`${t("dTitle")} ${d.num} · ${BIZ.name}`,`${t("dDate")}: ${d.date}`+(SHOW_PRICES?` · ${t("dValid")}: ${d.valid}`:""),"",
     `${t("dClient")}: ${d.client.name}`,`${t("dPhone")}: ${d.client.phone}`+(d.client.email?`\n${t("dEmail")}: ${d.client.email}`:""),`${t("dCity")}: ${d.client.city||"—"}`,`${t("dSpaceL")}: ${d.space}`,"",
     `${t("dDesign")}: ${d.name}`,...(d.cfgs||[d.cfg]).flatMap((c,i,all)=>[...(all.length>1?[`— ${t("seg")} ${LETTERS[i]} —`]:[]),...specRows(c).map(([a,b])=>`${a}: ${b}`)]),"",
-    ...d.lines.map(l=>`${l.d} (${l.q||"—"}): ${money2(l.a)}`),`${t("dTotal").toUpperCase()}: ${money2(d.total)}`,"",`${t("dNotes")}: ${d.notes||"—"}`].join("\n");
+    ...(SHOW_PRICES?[...d.lines.map(l=>`${l.d} (${l.q||"—"}): ${money2(l.a)}`),`${t("dTotal").toUpperCase()}: ${money2(d.total)}`]:[t("dPriceOnsite")]),"",`${t("dNotes")}: ${d.notes||"—"}`].join("\n");
 }
 async function buildPDF(d){
   const {jsPDF}=window.jspdf; const pdf=new jsPDF({unit:"pt",format:"letter"});
@@ -1127,7 +1130,7 @@ async function buildPDF(d){
   const T=(s,x,yy,o={})=>{pdf.setFont("helvetica",o.b?"bold":"normal");pdf.setFontSize(o.s||10);pdf.setTextColor(...(o.c||ink));pdf.text(clean(s),x,yy,o.r?{align:"right"}:undefined)};
   const wrap=(s,x,width,size,color,lh)=>{pdf.setFont("helvetica","normal");pdf.setFontSize(size);pdf.setTextColor(...color);const ls=pdf.splitTextToSize(clean(s),width);pdf.text(ls,x,y);return ls.length*lh};
   T(BIZ.name,M,y+6,{b:1,s:16});T(t("dSub")+" · "+BIZ.area,M,y+22,{c:mute,s:9});T(BIZ.phone+" · "+BIZ.web+" · "+BIZ.email,M,y+34,{c:mute,s:9});
-  T(t("dTitle"),W-M,y+8,{b:1,s:18,c:teal,r:1});T(t("dNo")+" "+d.num,W-M,y+22,{s:9,r:1});T(t("dDate")+": "+d.date,W-M,y+33,{s:9,r:1});T(t("dValid")+": "+d.valid,W-M,y+44,{s:9,r:1});
+  T(t("dTitle"),W-M,y+8,{b:1,s:18,c:teal,r:1});T(t("dNo")+" "+d.num,W-M,y+22,{s:9,r:1});T(t("dDate")+": "+d.date,W-M,y+33,{s:9,r:1});if(SHOW_PRICES)T(t("dValid")+": "+d.valid,W-M,y+44,{s:9,r:1});
   y+=54;pdf.setDrawColor(201,154,59);pdf.setLineWidth(2);pdf.line(M,y,W-M,y);y+=20;
   T(t("dFor").toUpperCase(),M,y,{s:8,c:mute});y+=14;
   T(d.client.name,M,y,{b:1,s:11});T(d.client.phone+(d.client.email?"   ·   "+d.client.email:""),M+230,y,{s:10});y+=14;
@@ -1153,16 +1156,17 @@ async function buildPDF(d){
     y+=10;
     if(y>520){pdf.addPage();y=M}
   }
-  T(t("dDesc").toUpperCase(),M,y,{s:8,c:mute});T(t("dQty").toUpperCase(),M+300,y,{s:8,c:mute});T(t("dAmt").toUpperCase(),W-M,y,{s:8,c:mute,r:1});y+=5;pdf.setDrawColor(...ink);pdf.setLineWidth(.8);pdf.line(M,y,W-M,y);y+=14;
-  d.lines.forEach(l=>{const h=wrap(l.d,M,290,10,ink,12);T(l.q,M+300,y,{s:10});T(money2(l.a),W-M,y,{s:10,r:1});y+=h+4;pdf.setDrawColor(225,232,231);pdf.setLineWidth(.5);pdf.line(M,y,W-M,y);y+=13});
-  y+=4;T(t("dTotal"),M,y,{b:1,s:13});T(money2(d.total),W-M,y,{b:1,s:13,r:1});y+=14;
-  T(`${t("dRange")}: ${fmt(d.total*.88)} - ${fmt(d.total*1.12)}`,W-M,y,{s:9,c:mute,r:1});y+=18;
+  T(t("dDesc").toUpperCase(),M,y,{s:8,c:mute});T(t("dQty").toUpperCase(),M+300,y,{s:8,c:mute});if(SHOW_PRICES)T(t("dAmt").toUpperCase(),W-M,y,{s:8,c:mute,r:1});y+=5;pdf.setDrawColor(...ink);pdf.setLineWidth(.8);pdf.line(M,y,W-M,y);y+=14;
+  d.lines.filter(l=>SHOW_PRICES||l.d!==t("liMin")).forEach(l=>{const h=wrap(l.d,M,290,10,ink,12);T(l.q,M+300,y,{s:10});if(SHOW_PRICES)T(money2(l.a),W-M,y,{s:10,r:1});y+=h+4;pdf.setDrawColor(225,232,231);pdf.setLineWidth(.5);pdf.line(M,y,W-M,y);y+=13});
+  if(SHOW_PRICES){y+=4;T(t("dTotal"),M,y,{b:1,s:13});T(money2(d.total),W-M,y,{b:1,s:13,r:1});y+=14;
+  T(`${t("dRange")}: ${fmt(d.total*.88)} - ${fmt(d.total*1.12)}`,W-M,y,{s:9,c:mute,r:1});y+=18;}
+  else{y+=4;y+=wrap(t("dPriceOnsite"),M,iw,10,ink,12)+14;}
   if(d.notes){T(t("dNotes").toUpperCase(),M,y,{s:8,c:mute});y+=12;y+=wrap(d.notes,M,iw,9,ink,11)+8}
   if(y>650){pdf.addPage();y=M}
   T(t("dTerms").toUpperCase(),M,y,{s:8,c:mute});y+=12;
-  t("terms").forEach(x=>{y+=wrap("•  "+x,M,iw,8.5,mute,10.5)+2});
+  t(SHOW_PRICES?"terms":"termsNoPrice").forEach(x=>{y+=wrap("•  "+x,M,iw,8.5,mute,10.5)+2});
   const fy=752;
-  const foot=()=>{pdf.setDrawColor(217,226,225);pdf.setLineWidth(.6);pdf.line(M,fy-12,W-M,fy-12);T(BIZ.name+" · "+BIZ.phone,M,fy,{s:8,c:mute});T(t("dSign")+": ______________________",W-M,fy,{s:8,c:mute,r:1})};
+  const foot=()=>{pdf.setDrawColor(217,226,225);pdf.setLineWidth(.6);pdf.line(M,fy-12,W-M,fy-12);T(BIZ.name+" · "+BIZ.phone,M,fy,{s:8,c:mute});if(SHOW_PRICES)T(t("dSign")+": ______________________",W-M,fy,{s:8,c:mute,r:1})};
   foot();
   if(d.photo){
     pdf.addPage();y=M;
