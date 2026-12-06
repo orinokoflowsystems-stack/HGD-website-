@@ -17,11 +17,17 @@
   if(GA4_ID)gtag("config",GA4_ID);
 
   // Keep Google Ads click ids (gclid/gbraid/wbraid) when a visitor goes to the booking form.
-  var CLICK_KEYS=["gclid","gbraid","wbraid"];
-  try{var qs=new URLSearchParams(location.search);CLICK_KEYS.forEach(function(k){var v=qs.get(k);if(v)sessionStorage.setItem("hgd_"+k,v);});}catch(e){}
+  // Read them from this page's URL first; sessionStorage only carries them to later pages.
+  var CLICK_KEYS=["gclid","gbraid","wbraid"],clickIds={};
+  try{var qs=new URLSearchParams(location.search);CLICK_KEYS.forEach(function(k){var v=qs.get(k);if(v)clickIds[k]=v;});}catch(e){}
+  CLICK_KEYS.forEach(function(k){try{if(clickIds[k])sessionStorage.setItem("hgd_"+k,clickIds[k]);else{var v=sessionStorage.getItem("hgd_"+k);if(v)clickIds[k]=v;}}catch(e){}});
   function withClickIds(url){
-    try{var u=new URL(url,location.href);CLICK_KEYS.forEach(function(k){var v=sessionStorage.getItem("hgd_"+k);if(v&&!u.searchParams.get(k))u.searchParams.set(k,v);});return u.toString();}catch(e){return url;}
+    try{var u=new URL(url,location.href);CLICK_KEYS.forEach(function(k){if(clickIds[k]&&!u.searchParams.get(k))u.searchParams.set(k,clickIds[k]);});return u.toString();}catch(e){return url;}
   }
+  function isBooking(h){return h.indexOf("book.hgdslidingdoor-repair.com")>-1||h.indexOf("hgd-online-booking.handyglassanddoor.chatgpt.site")>-1||h.indexOf("book.housecallpro.com")>-1;}
+  // Decorate booking links up front so middle-click and "open in new tab" keep the ids too.
+  function decorateBookingLinks(){if(!CLICK_KEYS.some(function(k){return clickIds[k];}))return;var as=document.querySelectorAll("a[href]");for(var i=0;i<as.length;i++){if(isBooking(as[i].getAttribute("href")||""))as[i].href=withClickIds(as[i].href);}}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",decorateBookingLinks);else decorateBookingLinks();
   var lang=(document.documentElement.lang||"en").slice(0,2);
   function ev(name,params){params=params||{};params.page_language=lang;params.page_path=location.pathname;window.gtag("event",name,params);}
   function lead(kind){ev("generate_lead",{lead_type:kind});window.gtag("event","conversion",{send_to:LEAD_LABEL});window.gtag("event","conversion",{send_to:LEAD_LABEL_530,value:1.0,currency:"USD"});}
@@ -34,7 +40,7 @@
     if(h.indexOf("tel:")===0)contact("call");
     else if(h.indexOf("sms:")===0)contact("text");
     else if(h.indexOf("wa.me/")>-1||h.indexOf("api.whatsapp.com")>-1)contact("whatsapp");
-    else if(h.indexOf("book.hgdslidingdoor-repair.com")>-1||h.indexOf("hgd-online-booking.handyglassanddoor.chatgpt.site")>-1||h.indexOf("book.housecallpro.com")>-1){a.href=withClickIds(a.href);contact("booking");}
+    else if(isBooking(h)){a.href=withClickIds(a.href);contact("booking");}
   },true);
 
   document.addEventListener("submit",function(e){
